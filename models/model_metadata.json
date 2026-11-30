@@ -1,0 +1,122 @@
+{
+  "model_name": "Gradient Boosting (Tuned)",
+  "model_version": "1.0.0",
+  "dataset": "IBM Telco Customer Churn (7,043 rows)",
+  "train_rows": 4930,
+  "val_rows": 1056,
+  "test_rows": 1057,
+  "feature_columns": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "numeric_features": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "categorical_features": [
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "target_mapping": {
+    "No": 0,
+    "Yes": 1
+  },
+  "risk_thresholds": {
+    "low": "< 0.35",
+    "medium": "0.35 - 0.65",
+    "high": ">= 0.65"
+  },
+  "test_metrics": {
+    "Model": "Gradient Boosting (Tuned)",
+    "Accuracy": 0.7985,
+    "Precision": 0.6717,
+    "Recall": 0.4733,
+    "F1": 0.5553,
+    "ROC_AUC": 0.8398,
+    "PR_AUC": 0.6693
+  },
+  "confusion_matrix": [
+    [
+      711,
+      65
+    ],
+    [
+      148,
+      133
+    ]
+  ],
+  "top_features": [
+    {
+      "feature": "Contract_Month-to-month",
+      "importance": 0.3616
+    },
+    {
+      "feature": "tenure",
+      "importance": 0.159
+    },
+    {
+      "feature": "MonthlyCharges",
+      "importance": 0.0811
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "importance": 0.0807
+    },
+    {
+      "feature": "OnlineSecurity_No",
+      "importance": 0.0778
+    },
+    {
+      "feature": "TotalCharges",
+      "importance": 0.0752
+    },
+    {
+      "feature": "TechSupport_No",
+      "importance": 0.0437
+    },
+    {
+      "feature": "PaymentMethod_Electronic check",
+      "importance": 0.039
+    },
+    {
+      "feature": "PaperlessBilling_No",
+      "importance": 0.0135
+    },
+    {
+      "feature": "PaperlessBilling_Yes",
+      "importance": 0.0115
+    }
+  ]
+}
