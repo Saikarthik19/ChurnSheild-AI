@@ -2,6 +2,7 @@
 
 import logging
 from typing import Optional
+import certifi
 from pymongo import MongoClient
 from pymongo.database import Database
 from pymongo.errors import PyMongoError
@@ -36,8 +37,9 @@ class MongoManager:
         try:
             self._client = MongoClient(
                 settings.MONGODB_URI,
-                serverSelectionTimeoutMS=5000,
-                connectTimeoutMS=5000,
+                tlsCAFile=certifi.where(),
+                serverSelectionTimeoutMS=15000,
+                connectTimeoutMS=10000,
             )
             # Verify connectivity immediately
             self._client.admin.command("ping")
